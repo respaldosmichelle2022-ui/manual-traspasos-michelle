@@ -1,0 +1,74 @@
+﻿[
+    {
+        "type":  "wrong",
+        "file":  "imagenes/error-1.jpg",
+        "title":  "✕ ERROR 1: ARETES SUELTOS SIN BOLSITA",
+        "desc":  "Aretes sueltos dentro de la caja sin bolsita protectora; se enredan, se rayan o se pierden partes."
+    },
+    {
+        "type":  "wrong",
+        "file":  "imagenes/error-2.jpg",
+        "title":  "✕ ERROR 2: MERCANCÍA REVUELTA SIN PROTECCIÓN",
+        "desc":  "Productos mezclados sin separación ni protección, lo que provoca golpes y daños en el traslado."
+    },
+    {
+        "type":  "wrong",
+        "file":  "imagenes/error-3.jpg",
+        "title":  "✕ ERROR 3: PARTES DESPRENDIDAS POR MAL ACOMODO",
+        "desc":  "Mercancía suelta y mal acomodada que llega con piezas desprendidas o rotas."
+    },
+    {
+        "type":  "wrong",
+        "file":  "imagenes/error-4.jpg",
+        "title":  "✕ ERROR 4: MERCANCÍA SUELTA Y REVUELTA",
+        "desc":  "Artículos colocados sin orden ni agrupación por tipo, dificultando la revisión en la sucursal que recibe."
+    },
+    {
+        "type":  "wrong",
+        "file":  "imagenes/error-5.jpg",
+        "title":  "✕ ERROR 5: EMPAQUE DESORDENADO",
+        "desc":  "Mercancía sin embolsar ni agrupar correctamente antes de meterla a la caja."
+    },
+    {
+        "type":  "wrong",
+        "file":  "imagenes/error-6.jpg",
+        "title":  "✕ ERROR 6: PRODUCTOS MEZCLADOS SIN CLASIFICAR",
+        "desc":  "Mercancía suelta y revuelta sin separación por categoría o bolsa."
+    },
+    {
+        "type":  "wrong",
+        "file":  "imagenes/error-7.jpg",
+        "title":  "✕ ERROR 7: CAJA SIN ACOMODO NI PROTECCIÓN",
+        "desc":  "Mercancía suelta y revuelta que queda expuesta a aplastamiento durante el envío."
+    },
+    {
+        "type":  "wrong",
+        "file":  "imagenes/error-8.jpg",
+        "title":  "✕ ERROR 8: MERCANCÍA REVUELTA AL ENVIAR",
+        "desc":  "Artículos mezclados sin orden; siempre deben ir clasificados y embolsados."
+    },
+    {
+        "type":  "correct",
+        "file":  "imagenes/correcto-1.jpg",
+        "title":  "✓ CORRECTO 1: EMBOLSADO POR TIPO",
+        "desc":  "Mercancía separada y bien acomodada dentro de sus bolsas protectoras."
+    },
+    {
+        "type":  "correct",
+        "file":  "imagenes/correcto-2.jpg",
+        "title":  "✓ CORRECTO 2: ACOMODO ORDENADO EN CAJA",
+        "desc":  "Bolsas agrupadas y acomodadas de forma ordenada para evitar aplastamientos."
+    },
+    {
+        "type":  "correct",
+        "file":  "imagenes/correcto-3.jpg",
+        "title":  "✓ CORRECTO 3: PROTECCIÓN Y SEPARACIÓN",
+        "desc":  "Productos protegidos y clasificados correctamente sin mezclarse entre sí."
+    },
+    {
+        "type":  "correct",
+        "file":  "imagenes/correcto-4.jpg",
+        "title":  "✓ CORRECTO 4: LISTO PARA TRASPASO Y ENVÍO",
+        "desc":  "Caja bien organizada, limpia y lista para sellado y traspaso seguro."
+    }
+]
