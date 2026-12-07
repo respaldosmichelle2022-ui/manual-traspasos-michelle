@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
@@ -25,6 +25,13 @@ body{font-family:'Poppins','Segoe UI',system-ui,sans-serif;background:var(--bg);
 img{max-width:100%;display:block}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
 
+/* LOADER & OFFLINE BANNER */
+.net-banner{display:none;background:#fee2e2;color:#991b1b;border-bottom:2px solid #fca5a5;padding:10px 20px;text-align:center;font-weight:700;font-size:13.5px;position:sticky;top:0;z-index:300}
+.net-banner.show{display:block}
+.img-loader{position:fixed;bottom:18px;right:18px;z-index:2500;background:rgba(28,8,22,.92);color:#fff;padding:12px 16px;border-radius:14px;box-shadow:0 12px 28px rgba(0,0,0,.35);font-size:13px;font-weight:600;min-width:230px;transition:opacity .4s,transform .4s}
+.img-loader.hide{opacity:0;transform:translateY(12px);pointer-events:none}
+.img-loader-bar{height:6px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin-top:7px}
+.img-loader-bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#ec4899,#34d399);transition:width .2s}
 /* ============ SIDEBAR ============ */
 .sidebar{position:fixed;inset:0 auto 0 0;width:var(--side);background:linear-gradient(180deg,var(--plum) 0%,var(--plum-2) 100%);color:#fff;display:flex;flex-direction:column;z-index:200;transition:transform .3s ease}
 .side-logo{margin:22px 20px 8px;background:#fff;border-radius:14px;padding:10px 14px;display:flex;align-items:center;justify-content:center;cursor:pointer}
@@ -372,6 +379,8 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 </head>
 <body>
 
+<div id="netBanner" class="net-banner">⚠️ No cuentas con conexión a internet. Se requiere internet para cargar las fotos de este manual.</div>
+<div id="imgLoader" class="img-loader"><span id="imgLoaderTxt">Cargando imágenes... 0%</span><div class="img-loader-bar"><i id="imgLoaderFill"></i></div></div>
 <!-- ================= SIDEBAR ================= -->
 <aside class="sidebar" id="sidebar">
   <div class="side-logo" onclick="go('home')"><img src="imagenes/logo-michelle.png" alt="Michelle Accesorios"></div>
@@ -992,7 +1001,42 @@ function confetti(){
   }
 }
 
+/* Loader de imágenes y detector de conexión */
+(function(){
+  const banner = document.getElementById('netBanner');
+  const loader = document.getElementById('imgLoader');
+  const txt = document.getElementById('imgLoaderTxt');
+  const fill = document.getElementById('imgLoaderFill');
+  function checkNet(){ banner.classList.toggle('show', !navigator.onLine); }
+  window.addEventListener('online', checkNet);
+  window.addEventListener('offline', checkNet);
+  checkNet();
+
+  const imgs = [...document.querySelectorAll('img')];
+  if(!imgs.length){ loader.classList.add('hide'); return; }
+  let done = 0, failed = 0;
+  function step(ok){
+    done++;
+    if(!ok) failed++;
+    const pct = Math.round((done / imgs.length) * 100);
+    txt.textContent = 'Cargando imágenes... ' + pct + '%';
+    fill.style.width = pct + '%';
+    if(failed >= 3 && !navigator.onLine) banner.classList.add('show');
+    if(done >= imgs.length){
+      txt.textContent = '✓ Imágenes listas';
+      setTimeout(() => loader.classList.add('hide'), 700);
+    }
+  }
+  imgs.forEach(im => {
+    if(im.complete){ step(im.naturalWidth > 0); }
+    else {
+      im.addEventListener('load', () => step(true), {once:true});
+      im.addEventListener('error', () => step(false), {once:true});
+    }
+  });
+})();
 go((location.hash || '#home').slice(1));
 </script>
 </body>
 </html>
+
