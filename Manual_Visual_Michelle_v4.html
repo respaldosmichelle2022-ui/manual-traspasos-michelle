@@ -416,7 +416,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   <main class="content">
 
   <!-- ================= HOME ================= -->
-  <section class="view" id="view-home" data-title="Manual de Traspasos entre Sucursales" data-step="Bienvenida">
+  <section class="view active" id="view-home" data-title="Manual de Traspasos entre Sucursales" data-step="Bienvenida">
     <div class="hero">
       <div style="position:relative;z-index:1">
         <span class="eyebrow">✨ Michelle Accesorios · Guía oficial</span>
@@ -865,15 +865,23 @@ function go(id){
 
   document.body.classList.remove('menu-open');
   window.scrollTo(0, 0);
-  history.replaceState(null, '', '#' + id);
+  try { history.replaceState(null, '', '#' + id); } catch(e) {}
 }
 document.querySelectorAll('.nav-item').forEach(n => n.addEventListener('click', () => go(n.dataset.view)));
 
 /* Reveal on scroll */
-const io = new IntersectionObserver(entries => {
-  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-}, {threshold: .12});
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+try {
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold: .05});
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+  }
+} catch(e) {
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+}
 
 /* Carousels */
 document.querySelectorAll('[data-carousel]').forEach(car => {
@@ -1039,4 +1047,5 @@ go((location.hash || '#home').slice(1));
 </script>
 </body>
 </html>
+
 
