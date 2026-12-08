@@ -264,6 +264,13 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .help .who{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .help .who span{background:rgba(255,255,255,.12);padding:6px 12px;border-radius:99px;font-size:12.5px;font-weight:600}
 
+/* ANNOTATED SYSTEM SCREENSHOTS */
+.shot-wrap{position:relative;border-radius:14px;overflow:hidden;border:2px solid var(--line);background:#f3eef1;margin-top:14px}
+.shot-wrap img{width:100%;height:auto;display:block;cursor:zoom-in}
+.hotspot{position:absolute;border:3px solid #ec4899;border-radius:8px;background:rgba(236,72,153,.14);box-shadow:0 0 0 0 rgba(236,72,153,.7);animation:hsPulse 1.6s infinite;pointer-events:none}
+@keyframes hsPulse{0%{box-shadow:0 0 0 0 rgba(236,72,153,.7)}70%{box-shadow:0 0 0 12px rgba(236,72,153,0)}100%{box-shadow:0 0 0 0 rgba(236,72,153,0)}}
+.hand-ptr{position:absolute;font-size:28px;line-height:1;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45));animation:handTap 1.1s ease-in-out infinite;pointer-events:none;z-index:5}
+@keyframes handTap{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-4px,-6px) scale(1.12)}}
 /* ============ SELLADO ============ */
 .tape-card{text-align:center}
 .tape-card svg{width:100%;max-width:230px;height:auto;margin:6px auto 10px;display:block}
@@ -392,10 +399,11 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
     <button class="nav-item" data-view="bien"><span class="nav-num">03</span><span class="nav-txt"><b>Cómo SÍ empacar</b><small>4 ejemplos correctos</small></span></button>
     <button class="nav-item" data-view="hojas"><span class="nav-num">04</span><span class="nav-txt"><b>Hojas de Relación</b><small>1 caja = 1 hoja</small></span></button>
     <button class="nav-item" data-view="sellado"><span class="nav-num">05</span><span class="nav-txt"><b>Sellado de Cajas</b><small>En "H" o en cruz</small></span></button>
-    <button class="nav-item" data-view="checklist"><span class="nav-num">06</span><span class="nav-txt"><b>Repaso y Checklist</b><small>Comprueba lo aprendido</small></span></button>
+    <button class="nav-item" data-view="sistema"><span class="nav-num">06</span><span class="nav-txt"><b>Captura en Sistema</b><small>Sucursal que envía</small></span></button>
+    <button class="nav-item" data-view="checklist"><span class="nav-num">07</span><span class="nav-txt"><b>Repaso y Checklist</b><small>Comprueba lo aprendido</small></span></button>
   </nav>
   <div class="side-foot">
-    <div class="lbl"><span>Tu avance</span><span id="sideCount">0 / 6</span></div>
+    <div class="lbl"><span>Tu avance</span><span id="sideCount">0 / 7</span></div>
     <div class="side-bar"><i id="sideBar"></i></div>
   </div>
 </aside>
@@ -427,7 +435,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
           <button class="btn btn-ghost" onclick="go('checklist')">Ir al checklist</button>
         </div>
         <div class="hero-stats">
-          <div><b>6</b><small>temas cortos</small></div>
+          <div><b>7</b><small>temas cortos</small></div>
           <div><b>14</b><small>fotos reales</small></div>
           <div><b>5 min</b><small>de lectura</small></div>
         </div>
@@ -448,7 +456,8 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
       <button class="topic reveal d2" onclick="go('bien')"><span class="t-num">03</span><div class="t-ico ico-green">🥳</div><h3>Cómo SÍ empacar</h3><p>Así debe llegar: embolsado, ordenado y protegido.</p><div class="t-go">Ver tema →</div></button>
       <button class="topic reveal" onclick="go('hojas')"><span class="t-num">04</span><div class="t-ico ico-violet">📄</div><h3>Hojas de Relación</h3><p>1 caja = 1 hoja, formato correcto y máximo 150 registros.</p><div class="t-go">Ver tema →</div></button>
       <button class="topic reveal d1" onclick="go('sellado')"><span class="t-num">05</span><div class="t-ico ico-amber">📦</div><h3>Sellado de Cajas</h3><p>Cómo cerrar en "H" o en cruz para que no se abra.</p><div class="t-go">Ver tema →</div></button>
-      <button class="topic reveal d2" onclick="go('checklist')"><span class="t-num">06</span><div class="t-ico ico-blue">📋</div><h3>Repaso y Checklist</h3><p>Mini examen y lista para palomear antes de enviar.</p><div class="t-go">Ver tema →</div></button>
+      <button class="topic reveal d2" onclick="go('sistema')"><span class="t-num">06</span><div class="t-ico ico-blue">💻</div><h3>Captura en Sistema</h3><p>Cómo capturar el traspaso en Key System (sucursal que envía).</p><div class="t-go">Ver tema →</div></button>
+      <button class="topic reveal" onclick="go('checklist')"><span class="t-num">07</span><div class="t-ico ico-pink">📋</div><h3>Repaso y Checklist</h3><p>Mini examen y lista para palomear antes de enviar.</p><div class="t-go">Ver tema →</div></button>
     </div>
   </section>
 
@@ -742,10 +751,45 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
     </div>
   </section>
 
-  <!-- ================= 06 CHECKLIST ================= -->
-  <section class="view" id="view-checklist" data-title="Repaso y Checklist" data-step="Paso 6 de 6">
+  <!-- ================= 06 SISTEMA ================= -->
+  <section class="view" id="view-sistema" data-title="Captura en Sistema" data-step="Paso 6 de 7">
     <div class="sec-hero g-plum">
-      <span class="big-num">06</span>
+      <span class="big-num">07</span>
+      <div class="sh-txt">
+        <span class="eyebrow">💻 Sucursal que ENVÍA</span>
+        <h1>Captura en Key System</h1>
+        <p>Sigue estos pasos en tu computadora para capturar el traspaso correctamente y generar la Salida de Almacén.</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <span class="pill pink">Paso 1</span>
+        <h3 style="margin-top:10px">Inicia sesión con tu usuario</h3>
+        <p>Ingresa tu <b>Usuario</b> y <b>Contraseña</b> de tienda y da clic en <b>Iniciar Sesión</b>.</p>
+        <div class="shot-wrap">
+          <img src="imagenes/sistema-01-login.png" alt="Login Sistema Michelle" data-zoom data-cap="Paso 1 · Iniciar Sesión en Sistema Michelle">
+          <div class="hotspot" style="left:36%;top:50%;width:34%;height:11%;"></div>
+          <div class="hand-ptr" style="left:58%;top:57%;">👆</div>
+        </div>
+      </div>
+
+      <div class="card reveal d1">
+        <span class="pill pink">Paso 2</span>
+        <h3 style="margin-top:10px">Entra a Salidas de Almacén</h3>
+        <p>En el menú lateral izquierdo abre <b>Inventarios</b> y da clic en <b>Salidas de Almacén</b>.</p>
+        <div class="shot-wrap">
+          <img src="imagenes/sistema-02-menu-salidas.png" alt="Menú Salidas de Almacén" data-zoom data-cap="Paso 2 · Menú Inventarios → Salidas de Almacén">
+          <div class="hotspot" style="left:1.5%;top:31%;width:11.5%;height:3.5%;"></div>
+          <div class="hand-ptr" style="left:11%;top:33%;">👆</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ================= 07 CHECKLIST ================= -->
+  <section class="view" id="view-checklist" data-title="Repaso y Checklist" data-step="Paso 7 de 7">
+    <div class="sec-hero g-plum">
+      <span class="big-num">07</span>
       <div class="sh-art"><img src="imagenes/encargado-feliz.gif" alt="Encargado feliz"></div>
       <div class="sh-txt">
         <span class="eyebrow">📋 Último paso</span>
@@ -824,8 +868,8 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 </div>
 
 <script>
-const ORDER = ['home','regla','mal','bien','hojas','sellado','checklist'];
-const NAMES = {home:'Inicio',regla:'Regla de Oro',mal:'Lo que NO hacer',bien:'Cómo SÍ empacar',hojas:'Hojas de Relación',sellado:'Sellado de Cajas',checklist:'Repaso y Checklist'};
+const ORDER = ['home','regla','mal','bien','hojas','sellado','sistema','checklist'];
+const NAMES = {home:'Inicio',regla:'Regla de Oro',mal:'Lo que NO hacer',bien:'Cómo SÍ empacar',hojas:'Hojas de Relación',sellado:'Sellado de Cajas',sistema:'Captura en Sistema',checklist:'Repaso y Checklist'};
 let current = 'home';
 let visited = new Set();
 try { visited = new Set(JSON.parse(localStorage.getItem('mv_visited') || '[]')); } catch(e) {}
@@ -838,7 +882,7 @@ function go(id){
   const idx = ORDER.indexOf(id);
   document.getElementById('crumbStep').textContent = view.dataset.step;
   document.getElementById('crumbTitle').textContent = view.dataset.title;
-  document.getElementById('topProg').style.width = (idx / 6 * 100) + '%';
+  document.getElementById('topProg').style.width = (idx / 7 * 100) + '%';
 
   if(id !== 'home'){ visited.add(id); try{ localStorage.setItem('mv_visited', JSON.stringify([...visited])); }catch(e){} }
   document.querySelectorAll('.nav-item').forEach(n => {
@@ -846,8 +890,8 @@ function go(id){
     n.classList.toggle('done', visited.has(n.dataset.view) && n.dataset.view !== id);
   });
   const count = ORDER.slice(1).filter(v => visited.has(v)).length;
-  document.getElementById('sideCount').textContent = count + ' / 6';
-  document.getElementById('sideBar').style.width = (count / 6 * 100) + '%';
+  document.getElementById('sideCount').textContent = count + ' / 7';
+  document.getElementById('sideBar').style.width = (count / 7 * 100) + '%';
 
   const prev = ORDER[idx - 1], next = ORDER[idx + 1];
   const bp = document.getElementById('btnPrev'), bn = document.getElementById('btnNext');
@@ -1047,6 +1091,7 @@ go((location.hash || '#home').slice(1));
 </script>
 </body>
 </html>
+
 
 
 
