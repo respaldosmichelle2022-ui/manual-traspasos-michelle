@@ -279,7 +279,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .tour-pill.active{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 4px 12px rgba(190,24,93,.35)}
 .tour-step{display:none}
 .tour-step.active{display:block;animation:viewIn .35s ease}
-.tour-step .shot-wrap img{max-height:460px;object-fit:contain;margin:0 auto}
+.tour-step .shot-wrap{width:fit-content;max-width:100%;margin:14px auto 0}.tour-step .shot-wrap img{max-height:460px;width:auto;max-width:100%;object-fit:contain}
 .tour-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px}
 /* ============ SELLADO ============ */
 .tape-card{text-align:center}
@@ -929,8 +929,8 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
       </div>
       <div class="card tour-step">
         <span class="pill pink">13.1</span>
-        <h3 style="margin-top:10px">Botón de la cartita</h3>
-        <p>Pica en el ícono de <b>la cartita</b> <img src="imagenes/sistema-13a-icono-export.png" alt="Botón Export" style="display:inline-block;height:22px;vertical-align:middle;border-radius:4px;">, en <i>Format</i> elige <b>Excel 7.0 (XLS) (Extended)</b>, en <i>Destination</i> elige <b>Application</b> y da <b>OK</b>.</p>
+        <h3 style="margin-top:10px">Exportar reporte a Excel (si lo necesitas en archivo)</h3>
+        <p>Si necesitas guardar o enviar el reporte en Excel, pica en el ícono de <b>la cartita</b> <img src="imagenes/sistema-13a-icono-export.png" alt="Botón Export" style="display:inline-block;height:22px;vertical-align:middle;border-radius:4px;">, en <i>Format</i> elige <b>Excel 7.0 (XLS) (Extended)</b>, en <i>Destination</i> elige <b>Application</b> y da <b>OK</b>.</p>
         <div class="shot-wrap">
           <img src="imagenes/sistema-13b-export-excel.png" alt="Export Excel 7.0 Extended" data-zoom data-cap="Paso 13.1 · Format: Excel 7.0 (XLS) (Extended) y Destination: Application → OK">
           <div class="hotspot" style="left:73%;top:29%;width:24%;height:20%;"></div>
@@ -1306,6 +1306,7 @@ go((location.hash || '#home').slice(1));
 </script>
 </body>
 </html>
+
 
 
 
