@@ -271,6 +271,16 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 @keyframes hsPulse{0%{box-shadow:0 0 0 0 rgba(236,72,153,.7)}70%{box-shadow:0 0 0 12px rgba(236,72,153,0)}100%{box-shadow:0 0 0 0 rgba(236,72,153,0)}}
 .hand-ptr{position:absolute;font-size:28px;line-height:1;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45));animation:handTap 1.1s ease-in-out infinite;pointer-events:none;z-index:5}
 @keyframes handTap{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-4px,-6px) scale(1.12)}}
+/* INTERACTIVE SYSTEM TOUR */
+.tour-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--card);padding:14px 18px;border-radius:var(--r-lg);box-shadow:var(--sh-1);border:1px solid var(--line);margin-bottom:18px}
+.tour-pills{display:flex;gap:6px;flex-wrap:wrap}
+.tour-pill{min-width:34px;height:34px;padding:0 10px;border-radius:10px;font-weight:700;font-size:13px;background:#f3eef1;color:var(--muted);transition:all .2s}
+.tour-pill:hover{background:var(--brand-soft);color:var(--brand)}
+.tour-pill.active{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 4px 12px rgba(190,24,93,.35)}
+.tour-step{display:none}
+.tour-step.active{display:block;animation:viewIn .35s ease}
+.tour-step .shot-wrap img{max-height:460px;object-fit:contain;margin:0 auto}
+.tour-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px}
 /* ============ SELLADO ============ */
 .tape-card{text-align:center}
 .tape-card svg{width:100%;max-width:230px;height:auto;margin:6px auto 10px;display:block}
@@ -762,8 +772,13 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
       </div>
     </div>
 
-    <div class="grid-2">
-      <div class="card reveal">
+    <div id="sysTour">
+      <div class="tour-bar">
+        <div class="tour-pills" id="tourPills"></div>
+        <div style="font-size:13px;font-weight:700;color:var(--brand);" id="tourCount">Paso 1</div>
+      </div>
+          
+      <div class="card tour-step">
         <span class="pill pink">Paso 1</span>
         <h3 style="margin-top:10px">Inicia sesión con tu usuario</h3>
         <p>Ingresa tu <b>Usuario</b> y <b>Contraseña</b> de tienda y da clic en <b>Iniciar Sesión</b>.</p>
@@ -774,7 +789,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
         </div>
       </div>
 
-      <div class="card reveal d1">
+      <div class="card tour-step">
         <span class="pill pink">Paso 2</span>
         <h3 style="margin-top:10px">Entra a Salidas de Almacén</h3>
         <p>En el menú lateral izquierdo abre <b>Inventarios</b> y da clic en <b>Salidas de Almacén</b>.</p>
@@ -785,8 +800,8 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
         </div>
       </div>
     </div>
-      <div class="grid-2" style="margin-top:22px;">
-      <div class="card reveal">
+      
+      <div class="card tour-step">
         <span class="pill pink">Paso 3</span>
         <h3 style="margin-top:10px">Da clic en el botón Nuevo</h3>
         <p>En la barra superior del módulo, presiona el ícono de <b>hoja en blanco (Nuevo)</b> <img src="imagenes/sistema-03b-boton-nuevo.png" alt="Botón Nuevo" style="display:inline-block;height:24px;vertical-align:middle;border-radius:4px;">.</p>
@@ -797,7 +812,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
         </div>
       </div>
 
-      <div class="card reveal d1">
+      <div class="card tour-step">
         <span class="pill pink">Paso 4</span>
         <h3 style="margin-top:10px">Captura el traspaso</h3>
         <p>Selecciona <b>TES2026 - Traspaso Entre Sucursales</b>, escanea <b>Código / Cantidad</b> (máx. 150 registros), anota en <b>Observaciones</b> a qué sucursal va y da clic en <b>Guardar</b>.</p>
@@ -810,7 +825,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
         </div>
       </div>
     </div>
-      <div class="card amber reveal" style="margin-top:22px;">
+      <div class="card amber tour-step">
       <span class="pill amber">💡 Recomendación (después del Paso 4)</span>
       <h3 style="margin-top:10px">Valida tu captura antes de enviar <img src="imagenes/sistema-04b-validar-btn.png" alt="Botón Validar" style="display:inline-block;height:26px;vertical-align:middle;border-radius:4px;"></h3>
       <p>Antes de darle a <i>Enviar a Sucursal</i>, puedes presionar <b>Validar</b> para verificar que lo físico cuadre con lo capturado: 🟥 <b>Rojo</b> = falta, 🟨 <b>Amarillo</b> = sobra, 🟩 <b>Verde</b> = ¡coincide!</p>
@@ -819,8 +834,8 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
       </div>
     </div>
 
-    <div class="grid-2" style="margin-top:22px;">
-      <div class="card reveal">
+    
+      <div class="card tour-step">
         <span class="pill pink">Paso 5</span>
         <h3 style="margin-top:10px">Enviar a Sucursal</h3>
         <p>Da clic en <b>Enviar a Sucursal</b> y selecciona la <b>Sucursal Destino</b> en la ventana que aparece.</p>
@@ -832,7 +847,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
         </div>
       </div>
 
-      <div class="card reveal d1">
+      <div class="card tour-step">
         <span class="pill pink">Paso 6</span>
         <h3 style="margin-top:10px">Guardar Destino</h3>
         <p>Una vez seleccionada la tienda destino, da clic en <b>Guardar Destino</b>.</p>
@@ -844,8 +859,8 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
       </div>
     </div>
 
-    <div class="grid-2" style="margin-top:22px;">
-      <div class="card reveal">
+    
+      <div class="card tour-step">
         <span class="pill pink">Paso 7</span>
         <h3 style="margin-top:10px">Clave de Autorización</h3>
         <p>Ingresa la <b>clave de autorización</b> del o la responsable de bodega y presiona <b>Autorizar</b>.</p>
@@ -856,7 +871,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
         </div>
       </div>
 
-      <div class="card reveal d1">
+      <div class="card tour-step">
         <span class="pill pink">Paso 8</span>
         <h3 style="margin-top:10px">Proceso finalizado</h3>
         <p>Aparecerá el mensaje <b>Proceso finalizado</b>. Da clic en <b>Aceptar</b>.</p>
@@ -868,8 +883,8 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
       </div>
     </div>
 
-    <div class="grid-2" style="margin-top:22px;">
-      <div class="card reveal">
+    
+      <div class="card tour-step">
         <span class="pill amber">Paso 9</span>
         <h3 style="margin-top:10px">ID de Publicación generado</h3>
         <p>El sistema mostrará el <b>ID de publicación</b> (ej. <i>57010</i>). <b>¡Guárdalo o anótalo!</b> Le servirá a la sucursal destino para recibir el traspaso.</p>
@@ -880,7 +895,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
         </div>
       </div>
 
-      <div class="card reveal d1">
+      <div class="card tour-step">
         <span class="pill green">Paso 10</span>
         <h3 style="margin-top:10px">Imprime la Hoja de Relación</h3>
         <p>Por último, da clic en <b>Imprimir</b> (NO en <i>Exportar a Excel</i>) para sacar el formato oficial de <b>Salida de Almacén</b> que va dentro de la caja.</p>
@@ -891,8 +906,8 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
         </div>
       </div>
     </div>
-      <div class="grid-2" style="margin-top:22px;">
-      <div class="card reveal">
+      
+      <div class="card tour-step">
         <span class="pill green">Paso 11</span>
         <h3 style="margin-top:10px">Elige "Carta Completa" y da OK</h3>
         <p>En la ventana que pregunta el tipo de impresión, selecciona <b>Carta Completa</b> y presiona <b>OK</b>.</p>
@@ -904,7 +919,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
         </div>
       </div>
 
-      <div class="card reveal d1">
+      <div class="card tour-step">
         <span class="pill green">Paso 12</span>
         <h3 style="margin-top:10px">Visualiza e imprime el reporte</h3>
         <p>Se mostrará el reporte oficial de <b>Salida de Almacén</b>. Arriba a la izquierda tienes 2 botones de impresora <img src="imagenes/sistema-12b-impresoras.png" alt="Botones Printer y Printer Setup" style="display:inline-block;height:26px;vertical-align:middle;border-radius:4px;">:</p>
@@ -922,9 +937,9 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
         </div>
       </div>
     </div>
-      <div class="block-title reveal"><span class="bt-n">13</span><h2>Exportar el reporte a Excel (opcional)</h2></div>
-    <div class="grid-3">
-      <div class="card reveal">
+      
+    
+      <div class="card tour-step">
         <span class="pill pink">13.1</span>
         <h3 style="margin-top:10px">Botón de la cartita</h3>
         <p>Pica en el ícono de <b>la cartita</b> <img src="imagenes/sistema-13a-icono-export.png" alt="Botón Export" style="display:inline-block;height:22px;vertical-align:middle;border-radius:4px;">, en <i>Format</i> elige <b>Excel 7.0 (XLS) (Extended)</b>, en <i>Destination</i> elige <b>Application</b> y da <b>OK</b>.</p>
@@ -935,7 +950,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
         </div>
       </div>
 
-      <div class="card reveal d1">
+      <div class="card tour-step">
         <span class="pill pink">13.2</span>
         <h3 style="margin-top:10px">Format Options → OK</h3>
         <p>En la ventana de <b>Format Options</b> deja todo como está y da clic en <b>OK</b>.</p>
@@ -946,7 +961,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
         </div>
       </div>
 
-      <div class="card reveal d2">
+      <div class="card tour-step">
         <span class="pill green">13.3</span>
         <h3 style="margin-top:10px">Avisos de Excel</h3>
         <p>Al abrir Excel saldrán 2 avisos: da clic en <b>Sí</b>, luego <b>Aceptar</b>, y al final en <b>Cerrar</b>. ¡Listo para guardar!</p>
@@ -959,6 +974,12 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
         <div class="shot-wrap" style="margin-top:8px;">
           <img src="imagenes/sistema-13f-excel-cerrar.png" alt="Excel Cerrar" data-zoom data-cap="Paso 13.3c · Clic en Cerrar y guardar archivo">
         </div>
+      </div>
+    </div>
+
+      <div class="tour-foot">
+        <button class="btn btn-ghost" id="tourPrev">← Paso anterior</button>
+        <button class="btn btn-primary" id="tourNext">Siguiente paso →</button>
       </div>
     </div>
   </section>
@@ -1264,10 +1285,41 @@ function confetti(){
     }
   });
 })();
+/* Tour interactivo de Captura en Sistema */
+(function(){
+  const tour = document.getElementById('sysTour');
+  if(!tour) return;
+  const steps = [...tour.querySelectorAll('.tour-step')];
+  const pillsWrap = document.getElementById('tourPills');
+  const countEl = document.getElementById('tourCount');
+  const prevBtn = document.getElementById('tourPrev');
+  const nextBtn = document.getElementById('tourNext');
+  let cur = 0;
+  steps.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.className = 'tour-pill';
+    const pillTxt = s.querySelector('.pill') ? s.querySelector('.pill').textContent.replace('Paso ','').replace('💡 Recomendación (después del Paso 4)','💡') : (i + 1);
+    b.textContent = pillTxt;
+    b.onclick = () => showStep(i);
+    pillsWrap.appendChild(b);
+  });
+  function showStep(i){
+    cur = Math.max(0, Math.min(steps.length - 1, i));
+    steps.forEach((s, k) => s.classList.toggle('active', k === cur));
+    [...pillsWrap.children].forEach((p, k) => p.classList.toggle('active', k === cur));
+    countEl.textContent = 'Paso ' + (cur + 1) + ' de ' + steps.length;
+    prevBtn.style.visibility = cur > 0 ? 'visible' : 'hidden';
+    nextBtn.style.visibility = cur < steps.length - 1 ? 'visible' : 'hidden';
+  }
+  prevBtn.onclick = () => showStep(cur - 1);
+  nextBtn.onclick = () => showStep(cur + 1);
+  showStep(0);
+})();
 go((location.hash || '#home').slice(1));
 </script>
 </body>
 </html>
+
 
 
 
