@@ -1265,6 +1265,7 @@ function confetti(){
   checkNet();
 
   const imgs = [...document.querySelectorAll('img')];
+  setTimeout(() => loader.classList.add('hide'), 3500);
   if(!imgs.length){ loader.classList.add('hide'); return; }
   let done = 0, failed = 0;
   function step(ok){
@@ -1321,6 +1322,7 @@ go((location.hash || '#home').slice(1));
 </script>
 </body>
 </html>
+
 
 
 
