@@ -53,7 +53,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .side-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#10b981,#34d399);border-radius:99px;transition:width .5s ease}
 
 /* ============ MAIN / TOPBAR ============ */
-.main{margin-left:var(--side);min-height:100vh;min-width:0;overflow-x:hidden}
+.main{margin-left:var(--side);min-height:100vh;min-width:0;overflow-x:clip}
 .topbar{position:sticky;top:0;z-index:150;height:68px;display:flex;align-items:center;gap:16px;padding:0 28px;background:rgba(247,243,246,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .burger{display:none;width:40px;height:40px;border-radius:12px;background:#fff;box-shadow:var(--sh-1);font-size:20px}
 .crumb{flex:1;min-width:0}
@@ -1320,6 +1320,7 @@ go((location.hash || '#home').slice(1));
 </script>
 </body>
 </html>
+
 
 
 
