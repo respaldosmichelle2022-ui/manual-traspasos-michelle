@@ -284,6 +284,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .tour-step .shot-wrap{width:fit-content;max-width:100%;margin:14px auto 0}.tour-step .shot-wrap img{max-height:460px;width:auto;max-width:100%;object-fit:contain}
 .tour-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px}
 /* ============ SELLADO ============ */
+.mat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px;margin-bottom:20px}.mat-item{background:#fff;border-radius:16px;padding:14px 12px;text-align:center;border:1px solid var(--line);box-shadow:var(--sh-1);transition:transform .2s}.mat-item:hover{transform:translateY(-4px)}.mat-item img{width:84px;height:84px;object-fit:contain;margin:0 auto 8px}.mat-item b{display:block;font-size:13px}.mat-item small{font-size:11.5px;color:var(--muted)}
 .tape-card{text-align:center}
 .tape-card svg{width:100%;max-width:230px;height:auto;margin:6px auto 10px;display:block}
 .tape{transform-box:fill-box;transform:scaleX(0);transform-origin:left center}
@@ -725,6 +726,26 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
         <span class="eyebrow">📦 Que no se abra en el camino</span>
         <h1>Sella tus cajas en "H" o en cruz</h1>
         <p>Una caja bien sellada protege la mercancía y evita que se abra o se aplaste durante el traslado.</p>
+      </div>
+    </div>
+
+    <div class="block-title reveal"><span class="bt-n">🧰</span><h2>Materiales y embalaje requeridos</h2></div>
+    <div class="mat-grid reveal">
+      <div class="mat-item"><img src="imagenes/mat-bolsa.png" alt="Bolsa de polietileno"><b>Bolsa de polietileno</b><small>Separar por tipo</small></div>
+      <div class="mat-item"><img src="imagenes/mat-ligas.png" alt="Ligas"><b>Ligas</b><small>Agrupar paquetes</small></div>
+      <div class="mat-item"><img src="imagenes/mat-poliburbuja.png" alt="Poliburbuja"><b>Poliburbuja</b><small>Proteger y rellenar</small></div>
+      <div class="mat-item"><img src="imagenes/caja-otros.png" alt="Caja de cartón"><b>Caja resistente</b><small>Sin roturas</small></div>
+      <div class="mat-item"><img src="imagenes/mat-cinta-canela.png" alt="Cinta canela"><b>Cinta canela</b><small>Sellar en "H" o cruz</small></div>
+      <div class="mat-item"><img src="imagenes/mat-cinta-scotch.png" alt="Cinta scotch"><b>Cinta scotch</b><small>Sujetar bolsas/hoja</small></div>
+      <div class="mat-item"><img src="imagenes/mat-plumon.png" alt="Plumón"><b>Plumón</b><small>Rotular por fuera</small></div>
+    </div>
+
+    <div class="card green reveal" style="margin-bottom:26px;display:flex;align-items:center;gap:22px;flex-wrap:wrap;">
+      <img src="imagenes/mat-embalaje.png" alt="Caja protegida con poliburbuja" data-zoom data-cap="✨ Así queda la caja protegida con poliburbuja antes de cerrar" style="width:220px;height:auto;object-fit:contain;cursor:zoom-in;flex-shrink:0;">
+      <div style="flex:1;min-width:220px;">
+        <span class="pill green">✓ Protección interna</span>
+        <h3 style="margin-top:10px">Así queda la caja protegida con poliburbuja</h3>
+        <p>Coloca una capa de <b>poliburbuja</b> alrededor y encima de las bolsas para evitar que la mercancía se mueva, se golpee o se aplaste en el traslado.</p>
       </div>
     </div>
 
@@ -1329,6 +1350,7 @@ go((location.hash || '#home').slice(1));
 </script>
 </body>
 </html>
+
 
 
 
