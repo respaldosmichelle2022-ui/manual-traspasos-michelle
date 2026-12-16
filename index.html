@@ -1277,6 +1277,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   <button class="lb-btn lb-next" id="lbNext" aria-label="Siguiente">›</button>
 </div>
 
+<audio id="bgMusic" src="imagenes/musica-fondo.mp3" loop preload="auto"></audio>
 <script>
 const ORDER = ['home','regla','mal','bien','hojas','sellado','checklist'];
 const NAMES = {home:'Inicio',regla:'Regla de Oro',mal:'Lo que NO hacer',bien:'Cómo SÍ empacar',hojas:'Hojas de Relación',sellado:'Sellado de Cajas',sistema:'Captura en Sistema',checklist:'Repaso y Checklist'};
@@ -1606,9 +1607,10 @@ function toggleAudio() {
 }
 go((location.hash || '#home').slice(1));
 </script>
-<audio id="bgMusic" src="imagenes/musica-fondo.mp3" loop preload="auto"></audio>
+
 </body>
 </html>
+
 
 
 
