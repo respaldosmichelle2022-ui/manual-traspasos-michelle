@@ -1285,7 +1285,7 @@ let visited = new Set();
 try { visited = new Set(JSON.parse(localStorage.getItem('mv_visited') || '[]')); } catch(e) {}
 
 function go(id){
-  if(!ORDER.includes(id)) id = 'home';
+  if(!ORDER.includes(id) && id !== 'sistema') id = 'home';
   current = id;
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + id));
   const view = document.getElementById('view-' + id);
@@ -1566,6 +1566,7 @@ go((location.hash || '#home').slice(1));
 </script>
 </body>
 </html>
+
 
 
 
