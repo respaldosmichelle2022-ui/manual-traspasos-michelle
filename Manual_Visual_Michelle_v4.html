@@ -414,11 +414,11 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
     <button class="nav-item" data-view="bien"><span class="nav-num">03</span><span class="nav-txt"><b>Cómo SÍ empacar</b><small>4 ejemplos correctos</small></span></button>
     <button class="nav-item" data-view="hojas"><span class="nav-num">04</span><span class="nav-txt"><b>Hojas de Relación</b><small>1 caja = 1 hoja</small></span></button>
     <button class="nav-item" data-view="sellado"><span class="nav-num">05</span><span class="nav-txt"><b>Sellado de Cajas</b><small>En "H" o en cruz</small></span></button>
-    <button class="nav-item" data-view="sistema"><span class="nav-num">06</span><span class="nav-txt"><b>Captura en Sistema</b><small>Envía y Recibe</small></span></button>
-    <button class="nav-item" data-view="checklist"><span class="nav-num">07</span><span class="nav-txt"><b>Repaso y Checklist</b><small>Comprueba lo aprendido</small></span></button>
+    <button class="nav-item" data-view="sistema"><span class="nav-num">💻</span><span class="nav-txt"><b>Captura en Sistema</b><small>Envía y Recibe</small></span></button>
+    <button class="nav-item" data-view="checklist"><span class="nav-num">06</span><span class="nav-txt"><b>Repaso y Checklist</b><small>Comprueba lo aprendido</small></span></button>
   </nav>
   <div class="side-foot">
-    <div class="lbl"><span>Tu avance</span><span id="sideCount">0 / 7</span></div>
+    <div class="lbl"><span>Tu avance</span><span id="sideCount">0 / 6</span></div>
     <div class="side-bar"><i id="sideBar"></i></div>
   </div>
 </aside>
@@ -471,7 +471,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
       <button class="topic reveal d2" onclick="go('bien')"><span class="t-num">03</span><div class="t-ico ico-green">🥳</div><h3>Cómo SÍ empacar</h3><p>Así debe llegar: embolsado, ordenado y protegido.</p><div class="t-go">Ver tema →</div></button>
       <button class="topic reveal" onclick="go('hojas')"><span class="t-num">04</span><div class="t-ico ico-violet">📄</div><h3>Hojas de Relación</h3><p>1 caja = 1 hoja, formato correcto y máximo 150 registros.</p><div class="t-go">Ver tema →</div></button>
       <button class="topic reveal d1" onclick="go('sellado')"><span class="t-num">05</span><div class="t-ico ico-amber">📦</div><h3>Sellado y Materiales</h3><p>Poliburbuja, materiales y sellado en "H" o en cruz.</p><div class="t-go">Ver tema →</div></button>
-      <button class="topic reveal d2" onclick="go('checklist')"><span class="t-num">07</span><div class="t-ico ico-pink">📋</div><h3>Repaso y Checklist</h3><p>Mini examen y lista para palomear antes de enviar.</p><div class="t-go">Ver tema →</div></button>
+      <button class="topic reveal d2" onclick="go('checklist')"><span class="t-num">06</span><div class="t-ico ico-pink">📋</div><h3>Repaso y Checklist</h3><p>Mini examen y lista para palomear antes de enviar.</p><div class="t-go">Ver tema →</div></button>
     </div>
 
     <div class="sec-title">
@@ -806,7 +806,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   </section>
 
   <!-- ================= 06 SISTEMA ================= -->
-  <section class="view" id="view-sistema" data-title="Captura en Sistema" data-step="Paso 6 de 7">
+  <section class="view" id="view-sistema" data-title="Captura en Sistema" data-step="Instructivo del Sistema">
     <div class="sec-hero g-plum">
       <span class="big-num">07</span>
       <div class="sh-art"><img src="imagenes/mujer-escaneando.gif" alt="Mujer escaneando"></div>
@@ -1200,7 +1200,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   </section>
 
   <!-- ================= 07 CHECKLIST ================= -->
-  <section class="view" id="view-checklist" data-title="Repaso y Checklist" data-step="Paso 7 de 7">
+  <section class="view" id="view-checklist" data-title="Repaso y Checklist" data-step="Paso 6 de 6">
     <div class="sec-hero g-plum">
       <span class="big-num">07</span>
       <div class="sh-art"><img src="imagenes/encargado-feliz.gif" alt="Encargado feliz"></div>
@@ -1281,7 +1281,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 </div>
 
 <script>
-const ORDER = ['home','regla','mal','bien','hojas','sellado','sistema','checklist'];
+const ORDER = ['home','regla','mal','bien','hojas','sellado','checklist'];
 const NAMES = {home:'Inicio',regla:'Regla de Oro',mal:'Lo que NO hacer',bien:'Cómo SÍ empacar',hojas:'Hojas de Relación',sellado:'Sellado de Cajas',sistema:'Captura en Sistema',checklist:'Repaso y Checklist'};
 let current = 'home';
 let visited = new Set();
@@ -1295,7 +1295,7 @@ function go(id){
   const idx = ORDER.indexOf(id);
   document.getElementById('crumbStep').textContent = view.dataset.step;
   document.getElementById('crumbTitle').textContent = view.dataset.title;
-  document.getElementById('topProg').style.width = (idx / 7 * 100) + '%';
+  document.getElementById('topProg').style.width = (idx / 6 * 100) + '%';
 
   if(id !== 'home'){ visited.add(id); try{ localStorage.setItem('mv_visited', JSON.stringify([...visited])); }catch(e){} }
   document.querySelectorAll('.nav-item').forEach(n => {
@@ -1303,8 +1303,8 @@ function go(id){
     n.classList.toggle('done', visited.has(n.dataset.view) && n.dataset.view !== id);
   });
   const count = ORDER.slice(1).filter(v => visited.has(v)).length;
-  document.getElementById('sideCount').textContent = count + ' / 7';
-  document.getElementById('sideBar').style.width = (count / 7 * 100) + '%';
+  document.getElementById('sideCount').textContent = count + ' / 6';
+  document.getElementById('sideBar').style.width = (count / 6 * 100) + '%';
 
   const prev = ORDER[idx - 1], next = ORDER[idx + 1];
   const bp = document.getElementById('btnPrev'), bn = document.getElementById('btnNext');
@@ -1569,6 +1569,7 @@ go((location.hash || '#home').slice(1));
 </script>
 </body>
 </html>
+
 
 
 
