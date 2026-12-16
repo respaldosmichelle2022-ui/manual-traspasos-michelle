@@ -444,7 +444,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
     <button class="burger" onclick="document.body.classList.toggle('menu-open')" aria-label="Menú">☰</button>
     <div class="crumb"><small id="crumbStep">Bienvenida</small><b id="crumbTitle">Manual de Traspasos entre Sucursales</b></div>
     <div class="top-prog"><i id="topProg"></i></div>
-    <div class="top-btns"><button class="btn btn-ghost" id="btnAudio" onclick="toggleAudio()" title="Música de fondo">🔇 <span>Audio</span></button>
+    <div class="top-btns"><button class="btn btn-ghost" id="btnReturn" style="display:none;border:2px solid var(--brand);color:var(--brand);" onclick="const t=window.__returnTo;window.__returnTo=null;go(t||'home');">⬅️ Volver a Hojas</button><button class="btn btn-ghost" id="btnAudio" onclick="toggleAudio()" title="Música de fondo">🔇 <span>Audio</span></button>
       <button class="btn btn-ghost" id="btnPrev" hidden>← <span>Anterior</span></button>
       <button class="btn btn-primary" id="btnNext"><span>Comenzar</span> →</button>
     </div>
@@ -744,7 +744,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
       <div class="h-ico">💡</div>
       <div>
         <h3>¿No sabes cómo generar el formato correcto?</h3>
-        <p><b>¡Aquí mismo te enseñamos!</b> Da clic abajo para ir directo al <b>Paso 10 de Salidas de Almacén</b>; si aún tienes dudas, apóyate con:</p><div style="margin:10px 0;"><button class="btn btn-primary" onclick="go('sistema');setSysMode('envia');if(window.sysShowStep)window.sysShowStep(10);">🖨️ Ver cómo imprimirlo (Paso 10) →</button></div>
+        <p><b>¡Aquí mismo te enseñamos!</b> Da clic abajo para ir directo al <b>Paso 10 de Salidas de Almacén</b>; si aún tienes dudas, apóyate con:</p><div style="margin:10px 0;"><button class="btn btn-primary" onclick="window.__returnTo='hojas';go('sistema');setSysMode('envia');setTimeout(()=>{if(window.sysShowStep)window.sysShowStep(10);},50);">🖨️ Ver cómo imprimirlo (Paso 10) →</button></div>
         <div class="who"><span>👩‍💼 Tu Team Leader (supervisora)</span><span>📊 Analista de Inventarios</span><span>🏢 Coordinación de Contraloría</span></div>
       </div>
     </div>
@@ -1538,6 +1538,7 @@ function confetti(){
     b.onclick = () => showStep(i);
     pillsWrap.appendChild(b);
   });
+  window.sysShowStep = showStep;
   function showStep(i){
     cur = Math.max(0, Math.min(steps.length - 1, i));
     steps.forEach((s, k) => s.classList.toggle('active', k === cur));
@@ -1578,6 +1579,7 @@ function setSysMode(m){
     b.onclick = () => showStep(i);
     pillsWrap.appendChild(b);
   });
+  window.sysShowStep = showStep;
   function showStep(i){
     cur = Math.max(0, Math.min(steps.length - 1, i));
     steps.forEach((s, k) => s.classList.toggle('active', k === cur));
@@ -1625,6 +1627,7 @@ go((location.hash || '#home').slice(1));
 
 </body>
 </html>
+
 
 
 
