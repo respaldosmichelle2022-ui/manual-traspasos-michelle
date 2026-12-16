@@ -430,7 +430,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
     <button class="burger" onclick="document.body.classList.toggle('menu-open')" aria-label="Menú">☰</button>
     <div class="crumb"><small id="crumbStep">Bienvenida</small><b id="crumbTitle">Manual de Traspasos entre Sucursales</b></div>
     <div class="top-prog"><i id="topProg"></i></div>
-    <div class="top-btns">
+    <div class="top-btns"><button class="btn btn-ghost" id="btnAudio" onclick="toggleAudio()" title="Música de fondo">🔇 <span>Audio</span></button>
       <button class="btn btn-ghost" id="btnPrev" hidden>← <span>Anterior</span></button>
       <button class="btn btn-primary" id="btnNext"><span>Comenzar</span> →</button>
     </div>
@@ -1575,10 +1575,40 @@ function setSysMode(m){
   nextBtn.onclick = () => showStep(cur + 1);
   showStep(0);
 })();
+/* Música de fondo con bucle y desbloqueo en móviles al primer toque */
+const bgMusic = document.getElementById('bgMusic');
+const btnAudio = document.getElementById('btnAudio');
+let audioStarted = false, audioMuted = false;
+if (bgMusic) {
+  bgMusic.volume = 0.25;
+  function startAudioOnce() {
+    if (!audioStarted && !audioMuted) {
+      bgMusic.play().then(() => {
+        audioStarted = true;
+        if (btnAudio) btnAudio.innerHTML = '🔊 <span>Audio</span>';
+      }).catch(() => {});
+    }
+  }
+  document.addEventListener('click', startAudioOnce, { once: true });
+}
+function toggleAudio() {
+  if (!bgMusic) return;
+  if (bgMusic.paused) {
+    audioMuted = false;
+    bgMusic.play().catch(() => {});
+    btnAudio.innerHTML = '🔊 <span>Audio</span>';
+  } else {
+    audioMuted = true;
+    bgMusic.pause();
+    btnAudio.innerHTML = '🔇 <span>Audio</span>';
+  }
+}
 go((location.hash || '#home').slice(1));
 </script>
+<audio id="bgMusic" src="imagenes/musica-fondo.mp3" loop preload="auto"></audio>
 </body>
 </html>
+
 
 
 
