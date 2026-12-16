@@ -1498,7 +1498,7 @@ function confetti(){
   checkNet();
 
   const imgs = [...document.querySelectorAll('img')];
-  setTimeout(() => { loader.classList.add('hide'); if(sp) sp.classList.add('hide'); }, 12000);
+  
   if(!imgs.length){ loader.classList.add('hide'); return; }
   let done = 0, failed = 0;
   function step(ok){
@@ -1644,6 +1644,7 @@ if(current==='sistema'){try{setSysMode(localStorage.getItem('mv_sysmode')||'envi
 
 </body>
 </html>
+
 
 
 
