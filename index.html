@@ -676,8 +676,8 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
       <div class="sh-art"><img src="imagenes/hoja-relacion-ejemplo.jpg" alt="Hoja de relación" style="object-fit:contain;padding:6px" data-zoom data-cap="Ejemplo de Hoja de Relación (Salida de Almacén)"></div>
       <div class="sh-txt">
         <span class="eyebrow">📄 Regla obligatoria</span>
-        <h1>1 caja = 1 hoja de relación</h1>
-        <p>Para que la sucursal destino pueda validar cada caja sin confusiones, cada caja lleva únicamente su propia hoja.</p>
+        <h1>1 consecutivo = 1 paquete o caja con SU hoja</h1>
+        <p>Cada consecutivo debe ir separado con su propia hoja: ya sea 1 caja por consecutivo, o en bolsas cerradas independientes si van varios en una caja.</p>
       </div>
     </div>
 
@@ -698,7 +698,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
       <div class="card green reveal d1">
         <span class="pill green">✓ Correcto</span>
         <h3 style="margin-top:10px">Cada caja con SU hoja</h3>
-        <p>Cada caja lleva <b>únicamente su propia hoja impresa</b>, en lugar visible, con su número de consecutivo.</p>
+        <p><b>• 1 consecutivo = 1 caja:</b> Su hoja va encima.<br><b>• Varios consecutivos en 1 caja:</b> Cada uno en su <b>bolsa cerrada</b> con su hoja adentro (no uses cartones sueltos porque en paquetería se voltean y se revuelven).</p>
         <div class="boxes">
           <div class="box3d ok"><div style="width:96px;height:80px;overflow:hidden;margin:0 auto 4px;border-radius:10px;"><img src="imagenes/caja-3d-girando.gif" alt="Caja 3D" style="width:100%;height:100%;object-fit:cover;transform:scale(1.65);mix-blend-mode:multiply;"></div><b>Caja 1</b><small>Hoja 1 ✓</small><br><span class="lim">Máx. 150 reg.</span></div>
           <div class="box3d ok"><div style="width:96px;height:80px;overflow:hidden;margin:0 auto 4px;border-radius:10px;"><img src="imagenes/caja-3d-girando.gif" alt="Caja 3D" style="width:100%;height:100%;object-fit:cover;transform:scale(1.65);mix-blend-mode:multiply;"></div><b>Caja 2</b><small>Hoja 2 ✓</small><br><span class="lim">Máx. 150 reg.</span></div>
@@ -1623,6 +1623,7 @@ go((location.hash || '#home').slice(1));
 
 </body>
 </html>
+
 
 
 
