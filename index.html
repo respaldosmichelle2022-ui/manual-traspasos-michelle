@@ -1093,6 +1093,66 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
         </div>
       </div>
 
+            <div class="card amber tour-step">
+        <span class="pill amber">Paso 7</span>
+        <h3 style="margin-top:10px">Validación de entrada</h3>
+        <p>Al darle <b>Validar entrada</b> se abre esta ventana para escanear y cuadrar por colores (🟥 falta, 🟨 sobra, 🟩 coincide). <i>Requiere que la sucursal que envía esté activa con internet.</i></p>
+        <div class="shot-wrap">
+          <img src="imagenes/recibe-07-validar-entrada.png" alt="Validación de entrada" data-zoom data-cap="Recepción Paso 7 · Validación de entrada">
+        </div>
+      </div>
+
+      <div class="card tour-step">
+        <span class="pill pink">Paso 8</span>
+        <h3 style="margin-top:10px">Confirmar descarga</h3>
+        <p>Al presionar <b>Descargar Traspaso</b>, aparecerá la confirmación. Da clic en <b>Yes</b>.</p>
+        <div class="shot-wrap">
+          <img src="imagenes/recibe-08-confirmar-descarga.png" alt="Confirmar descarga" data-zoom data-cap="Recepción Paso 8 · Clic en Yes para descargar">
+          <div class="hotspot" style="left:74%;top:58%;width:10%;height:7%;"></div>
+          <div class="hand-ptr" style="left:78%;top:60%;">👆</div>
+        </div>
+      </div>
+
+      <div class="card red tour-step">
+        <span class="pill red">Paso 9</span>
+        <h3 style="margin-top:10px">¿Qué pasa si la otra sucursal no tiene conexión?</h3>
+        <p>Si la sucursal que envía aún no ha abierto o no tiene internet, saldrá este aviso. Intenta más tarde cuando esté conectada.</p>
+        <div class="shot-wrap">
+          <img src="imagenes/recibe-09-sin-conexion.png" alt="Sin conexión origen" data-zoom data-cap="Recepción Paso 9 · Aviso si la sucursal origen no está conectada">
+        </div>
+      </div>
+
+      <div class="card tour-step">
+        <span class="pill green">Paso 10</span>
+        <h3 style="margin-top:10px">Descargando el traspaso</h3>
+        <p>Si la sucursal origen sí tiene conexión, correrá la barra de porcentaje hasta llegar al 100%.</p>
+        <div class="shot-wrap">
+          <img src="imagenes/recibe-10-progreso.png" alt="Porcentaje de descarga" data-zoom data-cap="Recepción Paso 10 · Barra de progreso de descarga">
+        </div>
+      </div>
+
+      <div class="card tour-step">
+        <span class="pill pink">Paso 11</span>
+        <h3 style="margin-top:10px">Revisa el previo y Finaliza Descarga</h3>
+        <p>Al terminar el porcentaje verás los códigos contenidos en el traspaso. Da clic en <b>Finalizar Descarga</b>.</p>
+        <div class="shot-wrap">
+          <img src="imagenes/recibe-11-detalle-finalizar.png" alt="Finalizar Descarga" data-zoom data-cap="Recepción Paso 11 · Clic en Finalizar Descarga">
+          <div class="hotspot" style="left:28.5%;top:86%;width:19.5%;height:11%;"></div>
+          <div class="hand-ptr" style="left:38%;top:89%;">👆</div>
+        </div>
+      </div>
+
+      <div class="card tour-step">
+        <span class="pill green">Paso 12</span>
+        <h3 style="margin-top:10px">Clave de Autorización</h3>
+        <p>Ingresa la <b>clave de autorización</b> del o la responsable de bodega y presiona <b>Autorizar</b> para concluir la entrada.</p>
+        <div class="shot-wrap">
+          <img src="imagenes/recibe-12-autorizar.png" alt="Autorizar recepción" data-zoom data-cap="Recepción Paso 12 · Ingresar clave y dar Autorizar">
+          <div class="hotspot" style="left:34.5%;top:58%;width:14%;height:10%;"></div>
+          <div class="hand-ptr" style="left:41%;top:61%;">👆</div>
+        </div>
+      </div>
+
       <div class="tour-foot">
         <button class="btn btn-ghost" id="recPrev">← Paso anterior</button>
         <button class="btn btn-primary" id="recNext">Siguiente paso →</button>
@@ -1470,6 +1530,7 @@ go((location.hash || '#home').slice(1));
 </script>
 </body>
 </html>
+
 
 
 
