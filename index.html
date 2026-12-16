@@ -1581,7 +1581,8 @@ const btnAudio = document.getElementById('btnAudio');
 let audioStarted = false, audioMuted = false;
 if (bgMusic) {
   bgMusic.volume = 0.25;
-  function startAudioOnce() {
+  function startAudioOnce(e) {
+    if (e && e.target && e.target.closest('#btnAudio')) return;
     if (!audioStarted && !audioMuted) {
       bgMusic.play().then(() => {
         audioStarted = true;
@@ -1608,6 +1609,7 @@ go((location.hash || '#home').slice(1));
 <audio id="bgMusic" src="imagenes/musica-fondo.mp3" loop preload="auto"></audio>
 </body>
 </html>
+
 
 
 
