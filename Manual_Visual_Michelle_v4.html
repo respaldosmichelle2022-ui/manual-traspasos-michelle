@@ -1553,6 +1553,7 @@ function confetti(){
   showStep(0);
 })();
 function setSysMode(m){
+  try{localStorage.setItem('mv_sysmode',m);}catch(e){}
   document.getElementById('sysTour').style.display = m === 'envia' ? 'block' : 'none';
   document.getElementById('recTour').style.display = m === 'recibe' ? '' : 'none';
   document.getElementById('btnEnvia').style.display = m === 'envia' ? 'inline-flex' : 'none';
@@ -1638,10 +1639,12 @@ function volverAHojas(){
   go('hojas');
 }
 go((location.hash || '#home').slice(1));
+if(current==='sistema'){try{setSysMode(localStorage.getItem('mv_sysmode')||'envia');}catch(e){setSysMode('envia');}}
 </script>
 
 </body>
 </html>
+
 
 
 
