@@ -463,34 +463,31 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
     </div>
 
     <div class="sec-title">
-      <div><h2>📦 Envío y Embalaje</h2><p>Lo primero que debes dominar antes de preparar tu caja.</p></div>
+      <div><h2>¿Qué deseas consultar hoy?</h2><p>Elige una de las 3 guías principales para comenzar.</p></div>
     </div>
-    <div class="topics">
-      <button class="topic reveal" onclick="go('regla')"><span class="t-num">01</span><div class="t-ico ico-pink">🚫</div><h3>Regla de Oro</h3><p>La merma y la mercancía manchada nunca viajan en un traspaso.</p><div class="t-go">Ver tema →</div></button>
-      <button class="topic reveal d1" onclick="go('mal')"><span class="t-num">02</span><div class="t-ico ico-red">😡</div><h3>Lo que NO debes hacer</h3><p>8 fotos reales de errores que dañan la mercancía.</p><div class="t-go">Ver tema →</div></button>
-      <button class="topic reveal d2" onclick="go('bien')"><span class="t-num">03</span><div class="t-ico ico-green">🥳</div><h3>Cómo SÍ empacar</h3><p>Así debe llegar: embolsado, ordenado y protegido.</p><div class="t-go">Ver tema →</div></button>
-      <button class="topic reveal" onclick="go('hojas')"><span class="t-num">04</span><div class="t-ico ico-violet">📄</div><h3>Hojas de Relación</h3><p>1 caja = 1 hoja, formato correcto y máximo 150 registros.</p><div class="t-go">Ver tema →</div></button>
-      <button class="topic reveal d1" onclick="go('sellado')"><span class="t-num">05</span><div class="t-ico ico-amber">📦</div><h3>Sellado y Materiales</h3><p>Poliburbuja, materiales y sellado en "H" o en cruz.</p><div class="t-go">Ver tema →</div></button>
-      <button class="topic reveal d2" onclick="go('checklist')"><span class="t-num">06</span><div class="t-ico ico-pink">📋</div><h3>Repaso y Checklist</h3><p>Mini examen y lista para palomear antes de enviar.</p><div class="t-go">Ver tema →</div></button>
-    </div>
-
-    <div class="sec-title">
-      <div><h2>💻 Instructivos del Sistema (Key System)</h2><p>¿Tienes dudas al capturar o descargar? Entra directo al paso a paso.</p></div>
-    </div>
-    <div class="grid-2">
-      <button class="topic reveal" style="border-color:var(--brand-line);background:linear-gradient(180deg,#fff 0%,var(--brand-soft) 100%);" onclick="go('sistema');setSysMode('envia');">
-        <span class="t-num">📤</span>
-        <div class="t-ico ico-pink">📤</div>
-        <h3>¿No sabes cómo realizar un traspaso en el sistema?</h3>
-        <p>Guía paso a paso para la <b>Sucursal que ENVÍA</b> (captura, autorización, ID e impresión).</p>
-        <div class="t-go">Ver instructivo de envío (17 pasos) →</div>
+    <div class="grid-3">
+      <button class="topic reveal" style="border-color:var(--brand-line);background:linear-gradient(180deg,#fff 0%,var(--brand-soft) 100%);" onclick="go('regla')">
+        <span class="t-num">01</span>
+        <div class="t-ico ico-pink">📦</div>
+        <h3>Envío y Embalaje de Mercancía</h3>
+        <p>Regla de oro, errores comunes, cómo sí empacar, hojas de relación, sellado y checklist.</p>
+        <div class="t-go">Entrar al manual (6 temas) →</div>
       </button>
-      <button class="topic reveal d1" style="border-color:var(--green-line);background:linear-gradient(180deg,#fff 0%,var(--green-soft) 100%);" onclick="go('sistema');setSysMode('recibe');">
+
+      <button class="topic reveal d1" style="border-color:#fbcfe8;" onclick="go('sistema');setSysMode('envia');">
+        <span class="t-num">📤</span>
+        <div class="t-ico ico-amber">📤</div>
+        <h3>¿No sabes cómo hacer una Salida de Almacén?</h3>
+        <p>Instructivo paso a paso en Key System para la <b>Sucursal que ENVÍA</b>.</p>
+        <div class="t-go">Ver instructivo de salida →</div>
+      </button>
+
+      <button class="topic reveal d2" style="border-color:var(--green-line);background:linear-gradient(180deg,#fff 0%,var(--green-soft) 100%);" onclick="go('sistema');setSysMode('recibe');">
         <span class="t-num">📥</span>
         <div class="t-ico ico-green">📥</div>
-        <h3>¿No sabes cómo recibir un traspaso de sucursal?</h3>
-        <p>Guía paso a paso para la <b>Sucursal que RECIBE</b> (entrada TAS2026, descarga y autorización).</p>
-        <div class="t-go" style="color:var(--green-d);">Ver instructivo de recepción (14 pasos) →</div>
+        <h3>¿No sabes cómo hacer una Entrada de Almacén?</h3>
+        <p>Instructivo paso a paso en Key System para la <b>Sucursal que RECIBE</b>.</p>
+        <div class="t-go" style="color:var(--green-d);">Ver instructivo de entrada →</div>
       </button>
     </div>
   </section>
@@ -1569,6 +1566,7 @@ go((location.hash || '#home').slice(1));
 </script>
 </body>
 </html>
+
 
 
 
