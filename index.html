@@ -744,7 +744,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
       <div class="h-ico">💡</div>
       <div>
         <h3>¿No sabes cómo generar el formato correcto?</h3>
-        <p><b>¡Aquí mismo te enseñamos!</b> Da clic abajo para ir directo al <b>Paso 10 de Salidas de Almacén</b>; si aún tienes dudas, apóyate con:</p><div style="margin:10px 0;"><button class="btn btn-primary" onclick="window.__returnTo='hojas';go('sistema');setSysMode('envia');setTimeout(()=>{if(window.sysShowStep)window.sysShowStep(10);},50);">🖨️ Ver cómo imprimirlo (Paso 10) →</button></div>
+        <p><b>¡Aquí mismo te enseñamos!</b> Da clic abajo para ir directo al <b>Paso 10 de Salidas de Almacén</b>; si aún tienes dudas, apóyate con:</p><div style="margin:10px 0;"><button class="btn btn-primary" onclick="irAPaso10Salida()">🖨️ Ver cómo imprimirlo (Paso 10) →</button></div>
         <div class="who"><span>👩‍💼 Tu Team Leader (supervisora)</span><span>📊 Analista de Inventarios</span><span>🏢 Coordinación de Contraloría</span></div>
       </div>
     </div>
@@ -1622,11 +1622,27 @@ function toggleAudio() {
     btnAudio.innerHTML = '🔇 <span>Audio</span>';
   }
 }
+function irAPaso10Salida(){
+  window.__returnTo = 'hojas';
+  go('sistema');
+  setSysMode('envia');
+  const pills = document.querySelectorAll('#tourPills .tour-pill');
+  if (pills[10]) pills[10].click();
+  const rb = document.getElementById('btnReturn');
+  if (rb) rb.style.display = 'inline-flex';
+}
+function volverAHojas(){
+  window.__returnTo = null;
+  const rb = document.getElementById('btnReturn');
+  if (rb) rb.style.display = 'none';
+  go('hojas');
+}
 go((location.hash || '#home').slice(1));
 </script>
 
 </body>
 </html>
+
 
 
 
