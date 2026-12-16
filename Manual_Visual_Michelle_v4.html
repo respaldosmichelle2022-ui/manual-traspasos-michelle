@@ -1296,6 +1296,14 @@ function go(id){
 
   if(id !== 'home'){ visited.add(id); try{ localStorage.setItem('mv_visited', JSON.stringify([...visited])); }catch(e){} }
   document.querySelectorAll('.nav-item').forEach(n => {
+    const v = n.dataset.view;
+    if (id === 'sistema') {
+      n.style.display = (v === 'home' || v === 'sistema') ? 'flex' : 'none';
+    } else {
+      n.style.display = (v === 'sistema') ? 'none' : 'flex';
+    }
+  });
+  document.querySelectorAll('.nav-item').forEach(n => {
     n.classList.toggle('active', n.dataset.view === id);
     n.classList.toggle('done', visited.has(n.dataset.view) && n.dataset.view !== id);
   });
@@ -1531,8 +1539,13 @@ function confetti(){
 function setSysMode(m){
   document.getElementById('sysTour').style.display = m === 'envia' ? 'block' : 'none';
   document.getElementById('recTour').style.display = m === 'recibe' ? '' : 'none';
+  document.getElementById('btnEnvia').style.display = m === 'envia' ? 'inline-flex' : 'none';
+  document.getElementById('btnRecibe').style.display = m === 'recibe' ? 'inline-flex' : 'none';
   document.getElementById('btnEnvia').classList.toggle('active', m === 'envia');
   document.getElementById('btnRecibe').classList.toggle('active', m === 'recibe');
+  const sysNav = document.querySelector('.nav-item[data-view="sistema"] b');
+  if(sysNav) sysNav.textContent = m === 'envia' ? 'Salida de Almacén' : 'Entrada de Almacén';
+  document.getElementById('crumbTitle').textContent = m === 'envia' ? 'Instructivo: Salida de Almacén' : 'Instructivo: Entrada de Almacén';
 }
 (function(){
   const tour = document.getElementById('recTour');
@@ -1566,6 +1579,7 @@ go((location.hash || '#home').slice(1));
 </script>
 </body>
 </html>
+
 
 
 
